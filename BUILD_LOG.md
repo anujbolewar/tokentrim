@@ -3,10 +3,10 @@ Draft. Complete each entry on the day using actual work and elapsed hours. Recor
 
 ## Day 1 — 2026-12-22
 **Hours worked:** [record actual hours]  
-**Shipped today:** Drafted calculator, intake, report, storage and test code with Codex. Publication pending.  
+**Shipped today:** Published the calculator, cost engine, public reports, D1 backend and demo with Codex. Ran 16 automated tests and mobile Lighthouse.  
 **Learned:** Batch and cache can overlap, so the estimate reserves separate traffic for each.  
-**Stuck on:** Cloud shell unavailable. Provider prices need checking.  
-**Tomorrow:** Verify pricing, install dependencies and test the full request flow.
+**Stuck on:** The Cloud shell initially failed. It recovered, but GitHub Pages denied provisioning. Used Cloudflare hosting. Live AI and transactional mail require credentials.  
+**Tomorrow:** Test one real intake and email delivery, validate recommendations with an API buyer and record the feedback.
 
 ## Day 2 — 2026-12-23
 **Hours worked:** [record actual hours]  
