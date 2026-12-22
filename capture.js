@@ -1,7 +1,7 @@
 import {chromium} from 'playwright'
 import {mkdir} from 'node:fs/promises'
 await mkdir('media',{recursive:true})
-const browser=await chromium.launch()
+const browser=await chromium.launch(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{})
 try{
  const ctx=await browser.newContext({viewport:{width:1360,height:900},recordVideo:{dir:'media',size:{width:1360,height:900}}})
  const page=await ctx.newPage()

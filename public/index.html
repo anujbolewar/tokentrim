@@ -1,20 +1,21 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23103e33'/%3E%3Cpath d='M8 8H32L8 32Z' fill='%23c1f68c'/%3E%3C/svg%3E">
 <title>TokenTrim • LLM cost calculator</title><meta name="description" content="Compare API costs across six providers. Estimate savings from switching models, batching and caching.">
 <link rel="stylesheet" href="/style.css"><script type="module" src="/app.js"></script></head>
 <body><header><a class="logo" href="/"><b>◩</b> TokenTrim</a><span>by Meterline</span><a href="#rates">Pricing &amp; assumptions ↘</a></header>
 <main><div id="edit">
-<section class="hero"><div><small>LLM COST CALCULATOR</small><h1>Where can you cut <br>your <em>AI bill?</em></h1>
+<section class="hero"><div><small>LLM COST CALCULATOR</small><h1>Where can you<br> cut your <em>AI bill?</em></h1>
 <p>Compare six providers, see which requests can run cheaper and get a monthly savings plan. No sign-up required.</p></div>
 <aside><small>EXAMPLE • 80K CHATS / MO</small><h2 id="demo"></h2><p>potential monthly savings</p><div class="bar"></div><div class="bar short"></div><button id="example">Try this example ↗</button></aside></section>
 <section class="panel"><h2>Describe your workload</h2><p>Optional • Leave out secrets and personal details. AI suggestions replace the lines below after successful extraction.</p>
-<textarea id="prompt" maxlength="1400" aria-label="Workload description" placeholder="We handle 80k support chats a month on GPT-4.1. Half of our 2,400 input tokens repeat…"></textarea>
+<textarea id="prompt" maxlength="1400" aria-label="Workload description" placeholder="We handle 80k support chats a month on GPT-6.3 Astra. Half of our 2,400 input tokens repeat…"></textarea>
 <button id="parse">✧ Fill with AI</button> <span id="status" role="status"></span></section>
 <form id="work"><div class="row"><h2>Workloads</h2><button id="add" type="button">+ Add workload</button></div>
 <div id="lines"></div><button class="primary">Calculate savings →</button> <span role="alert" id="error"></span></form></div>
 <div id="result" hidden></div>
 <details id="rates"><summary>Pricing &amp; assumptions</summary>
-<p>Illustrative USD rates per million text tokens. Catalog pending current verification. Check availability and run a quality evaluation before migrating. Include billed reasoning tokens in output. Excludes tools, storage, taxes and free quotas.</p>
+<p>Illustrative USD rates per million text tokens. List prices checked 22 Dec 2026. DeepSeek uses peak rates. Check availability and run a quality evaluation before migrating. Include billed reasoning tokens in output. Excludes tools, storage, taxes and free quotas.</p>
 <p>Compare full replacements against keeping your model. Batch eligible requests first. For remaining traffic assume 80% prefix hits, rounded down, with misses charged at the write rate. No batch/cache stacking. Unknown discounts count as zero.</p>
 <p>For balanced chat, tagging and summaries we also test sending 30% to a light model, assuming routine short requests can be identified. Validate this split on logs. Routing competes with a full switch. Apply Meterline’s hypothetical 20% commitment discount last.</p>
 <div id="prices"></div></details>

@@ -1,10 +1,10 @@
 export const sources={
- OpenAI:'https://openai.com/api/pricing/',
- Anthropic:'https://docs.anthropic.com/en/docs/about-claude/pricing',
+ OpenAI:'https://developers.openai.com/api/docs/pricing',
+ Anthropic:'https://platform.claude.com/docs/en/docs/about-claude/pricing',
  Google:'https://ai.google.dev/gemini-api/docs/pricing',
  Mistral:'https://mistral.ai/pricing',
  DeepSeek:'https://api-docs.deepseek.com/quick_start/pricing',
- Groq:'https://groq.com/pricing'
+ Together:'https://www.together.ai/pricing'
 }
 export const tasks=['Chat','Classification / extraction','Summarisation','Code generation','RAG / Q&A','Agentic / multi-step']
 export const quality=['Cheapest that works','Good enough is fine','Must stay frontier']
@@ -13,25 +13,26 @@ function model(provider,name,input,output,ranks,read=null,batch=0,min=1024,write
  return {provider,name,input,output,ranks,read,batch,min,write}
 }
 export const models=[
- model('OpenAI','GPT-4.1',2,8,'333333',0.5,0.5),
- model('OpenAI','GPT-4.1 mini',0.4,1.6,'222222',0.1,0.5),
- model('OpenAI','GPT-4.1 nano',0.1,0.4,'121111',0.025,0.5),
- model('Anthropic','Claude Opus 4.1',15,75,'333333',1.5,0.5,1024,18.75),
- model('Anthropic','Claude Sonnet 4',3,15,'333333',0.3,0.5,1024,3.75),
- model('Anthropic','Claude Haiku 3.5',0.8,4,'222121',0.08,0.5,2048,1),
- model('Google','Gemini 2.5 Pro',1.25,10,'333333',0.125,0.5,4096),
- model('Google','Gemini 2.5 Flash',0.3,2.5,'222222',0.03,0.5),
- model('Google','Gemini 2.5 Flash-Lite',0.1,0.4,'121111',0.01,0.5),
- model('Mistral','Mistral Large 2',2,6,'222222',null,0.5),
- model('Mistral','Mistral Medium 3',0.4,2,'222221',null,0.5),
- model('Mistral','Mistral Small 3.1',0.1,0.3,'121111',null,0.5),
- model('DeepSeek','DeepSeek V3.2 Chat',0.28,0.42,'222222',0.028,0,64),
- model('DeepSeek','DeepSeek V3.2 Reasoner',0.28,0.42,'222323',0.028,0,64),
- model('Groq','Llama 3.3 70B',0.59,0.79,'222122'),
- model('Groq','Llama 4 Scout',0.11,0.34,'122121'),
- model('Groq','Llama 3.1 8B',0.05,0.08,'111111')
+ model('OpenAI','GPT-6.3 Astra',8,40,'333333',0.4,0.5),
+ model('OpenAI','GPT-6.2 Sol',2,10,'233332',0.1,0.5),
+ model('OpenAI','GPT-6 Luna',0.1,0.5,'121111',0.01,0.5),
+ model('Anthropic','Claude Fable 5.2',8,40,'333333',0.2,0.5,4096,10),
+ model('Anthropic','Claude Opus 5.6',4,20,'333333',0.2,0.5,4096,5),
+ model('Anthropic','Claude Sonnet 5.6',2,10,'223333',0.1,0.5,4096,2.5),
+ model('Anthropic','Claude Haiku 5.5',0.1,0.5,'121111',0.01,0.5,4096,0.125),
+ model('Google','Gemini Carbon',4,20,'333333',0.2,0.5,4096),
+ model('Google','Gemini Hydrogen',1.5,7.5,'222222',0.075,0.5,4096),
+ model('Google','Gemini Helium',1.5,7.5,'222221',0.075,0.5,4096),
+ model('Mistral','Mistral Large 4',0.7,2.1,'222222',0.07,0.5),
+ model('Mistral','Mistral Small 4',0.15,0.6,'122121',null,0.5),
+ model('Mistral','Ministral 3 3B',0.1,0.1,'111111',null,0.5),
+ model('DeepSeek','DeepSeek V4 Pro · peak',1.32,3.96,'222323',0.044,0,64),
+ model('DeepSeek','DeepSeek V4.1 Flash · peak',0.3,1.2,'222222',0.006,0,64),
+ model('Together','Kimi K3',3,15,'222323',0.3),
+ model('Together','GLM-5.2',1.4,4.4,'222222',0.26),
+ model('Together','Qwen3.5 9B',0.17,0.25,'121111')
 ]
-export const sample={model:'GPT-4.1',requests:80000,input:2400,output:350,task:0,quality:1,prefix:50,batch:20}
+export const sample={model:'GPT-6.3 Astra',requests:80000,input:2400,output:350,task:0,quality:1,prefix:50,batch:20}
 export const limits={requests:[1,1000000000],input:[1,100000],output:[1,8000],task:[0,5],quality:[0,2],prefix:[0,100],batch:[0,100]}
 export const fields=Object.keys(sample)
 /** @typedef {typeof sample} Line */

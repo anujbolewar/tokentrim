@@ -1,26 +1,28 @@
-# Task-specific tiers
-Provisional judgments. Provider documentation links require review against exact model revisions. DeepSeek chat and reasoning are two modes of one model, leaving a catalog gap. Confirm available tiers and document any unavoidable limitation.
+# Task-specific recommendations
 
-1 = light, 2 = balanced, 3 = frontier. Treat the numbers as hypotheses. Simple tagging has a constrained output vocabulary, so smaller instruction models can receive a higher score there. Multi-step tools and generation require consistent decisions across steps. Demote small models on these tasks until measured. The current code keeps a cheaper existing model with a warning if upgrading to the desired tier costs more.
+1 = light, 2 = balanced, 3 = frontier. Sources document positioning, capabilities or availability. The numeric mapping is editorial judgment and is not a measured accuracy guarantee. In particular, inference price alone cannot establish quality. Keep the same model when no cheaper eligible option is found. If the baseline falls below the requested tier, surface a warning.
 
-|Provider and model|Chat|Tagging|Summary|Code|RAG|Agent|
-|---|---|---|---|---|---|---|
-|[OpenAI GPT-4.1](https://platform.openai.com/docs/models)|3|3|3|3|3|3|
-|[OpenAI GPT-4.1 mini](https://platform.openai.com/docs/models)|2|2|2|2|2|2|
-|[OpenAI GPT-4.1 nano](https://platform.openai.com/docs/models)|1|2|1|1|1|1|
-|[Anthropic Claude Opus 4.1](https://docs.anthropic.com/en/docs/about-claude/models/overview)|3|3|3|3|3|3|
-|[Anthropic Claude Sonnet 4](https://docs.anthropic.com/en/docs/about-claude/models/overview)|3|3|3|3|3|3|
-|[Anthropic Claude Haiku 3.5](https://docs.anthropic.com/en/docs/about-claude/models/overview)|2|2|2|1|2|1|
-|[Google Gemini 2.5 Pro](https://ai.google.dev/gemini-api/docs/models)|3|3|3|3|3|3|
-|[Google Gemini 2.5 Flash](https://ai.google.dev/gemini-api/docs/models)|2|2|2|2|2|2|
-|[Google Gemini 2.5 Flash-Lite](https://ai.google.dev/gemini-api/docs/models)|1|2|1|1|1|1|
-|[Mistral Mistral Large 2](https://docs.mistral.ai/getting-started/models/)|2|2|2|2|2|2|
-|[Mistral Mistral Medium 3](https://docs.mistral.ai/getting-started/models/)|2|2|2|2|2|1|
-|[Mistral Mistral Small 3.1](https://docs.mistral.ai/getting-started/models/)|1|2|1|1|1|1|
-|[DeepSeek DeepSeek V3.2 Chat](https://api-docs.deepseek.com/)|2|2|2|2|2|2|
-|[DeepSeek DeepSeek V3.2 Reasoner](https://api-docs.deepseek.com/)|2|2|2|3|2|3|
-|[Groq Llama 3.3 70B](https://console.groq.com/docs/models)|2|2|2|1|2|2|
-|[Groq Llama 4 Scout](https://console.groq.com/docs/models)|1|2|2|1|2|1|
-|[Groq Llama 3.1 8B](https://console.groq.com/docs/models)|1|1|1|1|1|1|
+|Provider and model|Chat|Tagging|Summary|Code|RAG|Agent|Reason|
+|---|---|---|---|---|---|---|---|
+|[OpenAI GPT-6.3 Astra](https://developers.openai.com/api/docs/models/)|3|3|3|3|3|3|Highest priced Astra reasoning class.|
+|[OpenAI GPT-6.2 Sol](https://developers.openai.com/api/docs/models/)|2|3|3|3|3|2|General-purpose Sol, conservative on long agents.|
+|[OpenAI GPT-6 Luna](https://developers.openai.com/api/docs/models/)|1|2|1|1|1|1|Low-cost Luna for constrained outputs.|
+|[Anthropic Claude Fable 5.2](https://platform.claude.com/docs/en/docs/about-claude/pricing)|3|3|3|3|3|3|Provider highlights long-horizon reasoning.|
+|[Anthropic Claude Opus 5.6](https://platform.claude.com/docs/en/docs/about-claude/pricing)|3|3|3|3|3|3|Designed for sustained coding and knowledge work.|
+|[Anthropic Claude Sonnet 5.6](https://platform.claude.com/docs/en/docs/about-claude/pricing)|2|2|3|3|3|3|Best fit for multi-step coding, broader chat remains balanced.|
+|[Anthropic Claude Haiku 5.5](https://platform.claude.com/docs/en/docs/about-claude/pricing)|1|2|1|1|1|1|Explicitly optimized for classification and extraction.|
+|[Google Gemini Carbon](https://ai.google.dev/gemini-api/docs/pricing)|3|3|3|3|3|3|Provider highlights advanced reasoning and autonomous agents.|
+|[Google Gemini Hydrogen](https://ai.google.dev/gemini-api/docs/pricing)|2|2|2|2|2|2|Everyday coding and agents, limited evidence of frontier accuracy.|
+|[Google Gemini Helium](https://ai.google.dev/gemini-api/docs/pricing)|2|2|2|2|2|1|High-throughput subagents, conservative for long plans.|
+|[Mistral Mistral Large 4](https://docs.mistral.ai/models/mistral-large-4-0)|2|2|2|2|2|2|General-purpose flagship with structured output.|
+|[Mistral Mistral Small 4](https://docs.mistral.ai/models/mistral-small-4-0-26-03)|1|2|2|1|2|1|Small instruction model, prefer bounded summaries and tagging.|
+|[Mistral Ministral 3 3B](https://docs.mistral.ai/models/ministral-3-3b-25-12)|1|1|1|1|1|1|Three billion parameters, test on narrow inputs.|
+|[DeepSeek DeepSeek V4 Pro · peak](https://api-docs.deepseek.com/quick_start/pricing)|2|2|2|3|2|3|Reasoning mode and tools, assess generated code before rollout.|
+|[DeepSeek DeepSeek V4.1 Flash · peak](https://api-docs.deepseek.com/quick_start/pricing)|2|2|2|2|2|2|Tool support with lower priced inference.|
+|[Together Kimi K3](https://docs.together.ai/docs/serverless-models)|2|2|2|3|2|3|Reasoning candidate for code and tool workflows.|
+|[Together GLM-5.2](https://docs.together.ai/docs/serverless-models)|2|2|2|2|2|2|General-purpose hosted model.|
+|[Together Qwen3.5 9B](https://docs.together.ai/docs/serverless-models)|1|2|1|1|1|1|Compact open weights, prioritize constrained labels.|
 
-Before switching, replay a redacted sample by task. Compare extraction precision and recall, summary factual errors, passing code tests, citation support and successful tool sequences. Keep high-risk traffic on its existing model until the user approves the measured quality change.
+DeepSeek's current direct API lists two distinct text models. Both support thinking and non-thinking modes. The app lists the two products once each to avoid inventing a third tier. Together provides a separate hosted open-weight catalog.
+
+Before switching, replay redacted requests and measure tagging recall, unsupported summary claims, test pass rate, citation accuracy and completed tool sequences against the incumbent. Only route pre-screened easy requests to a lower tier.

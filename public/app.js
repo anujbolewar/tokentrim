@@ -80,7 +80,7 @@ function results(data,publicView=false){
  ${x.chosen.tier<data[i].quality?'Current model falls below your requested tier. Review the options below.':''}</p>
  <b>Top alternatives · monthly before commitment</b>
  ${x.options.map(o=>`<div class="option">${o.m.name} · ${usd(o.net)} · ${tiers[o.tier]}<br>${['Check ambiguous inputs carefully.','Test multi-step accuracy on real examples.','Higher capability target, with fewer low-price options.'][o.tier]} ${o.m.provider!==x.now.m.provider?'Requires a provider migration.':''}</div>`).join('')}</section>`).join('')}
- ${publicView?'':`<section class="panel"><h2>${low?'Small upside or efficient setup. Get price alerts.':r.saved>1000?'Talk to Meterline about your savings':'Keep your estimate'}</h2>
+ ${publicView?'':`<section class="panel"><h2>${low?'Your setup is efficient or savings are modest. Get price alerts.':r.saved>1000?'Talk to Meterline about your savings':'Keep your estimate'}</h2>
  <p>Sharing or emailing creates a public link containing workload details. Contact information stays private. Estimates update with the catalog.</p>
  <button id="share">Create public link ↗</button> <output id="url"></output>
  <form id="lead"><div class="grid"><label>Email<input required type="email" maxlength="254" name="email"></label><label>Company (optional)<input name="company" maxlength="80"></label><label>Role (optional)<input name="role" maxlength="80"></label><label>Spend / month<select name="band"><option>Undisclosed</option><option>Under $500</option><option>$500–5k</option><option>Over $5k</option></select></label></div>
@@ -93,7 +93,10 @@ function results(data,publicView=false){
   try{
    const v=await api(contact?'lead':'share',{lines:data,contact})
    const link=document.createElement('a')
-   link.href=v.url;link.textContent=v.url;$('url').replaceChildren(link)
+   link.href=v.url;link.textContent="Open saved report ↗";const copy=document.createElement('button')
+   copy.type='button';copy.textContent='Copy link'
+   copy.onclick=async()=>{try{await navigator.clipboard.writeText(v.url);copy.textContent='Copied'}catch{$('message').textContent=v.url}}
+   $('url').replaceChildren(link,' ',copy)
    $('message').textContent=v.message
   }catch(e){$('message').textContent=e.message}
  }
