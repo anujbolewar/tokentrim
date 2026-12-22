@@ -1,0 +1,1 @@
+{"rewrites":[{"source":"/r/:id","destination":"/api/service?action=report&id=:id"}],"functions":{"api/service.js":{"includeFiles":"public/index.html","maxDuration":30}}}
